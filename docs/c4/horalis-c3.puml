@@ -1,0 +1,57 @@
+@startuml horalis-c3
+!include <C4/C4_Component>
+
+title Horalis - C3 Componentes da aplicação Laravel (estado atual)
+
+Person(equipe, "Equipe da clínica")
+System_Ext(app_movel, "App do paciente")
+ContainerDb(postgres, "PostgreSQL", "PostgreSQL 16", "Schema único com tenant_id.")
+ContainerDb(redis, "Redis", "Redis 7", "Fila, cache e sessão.")
+ContainerDb(s3, "Armazenamento de anexos", "S3", "Bucket privado.")
+System_Ext(whatsapp, "WhatsApp Cloud API (Meta)")
+System_Ext(twilio, "Twilio")
+
+Container_Boundary(laravel, "Aplicação Laravel (imagem única dos containers app, worker e scheduler)") {
+    Component(painel, "Controllers do painel", "Laravel controllers + Blade", "Agenda, agendamentos e status, pacientes (busca por nome e CPF), profissionais, anexos e lista de espera. routes/web.php")
+    Component(api, "API v1", "Laravel controllers + API Resources", "Token, horários, agendamentos (criar, reagendar, cancelar). routes/api.php")
+    Component(auth, "Autenticação", "Sessão Laravel + Sanctum", "LoginController para a equipe; tokens opacos por dispositivo para o paciente.")
+    Component(tenancy, "Tenancy", "Middleware IdentificarTenant + BelongsToTenant / TenantScope / TenantContext", "Define o tenant da requisição e aplica o filtro por tenant_id nos models.")
+    Component(agenda, "Serviço de disponibilidade", "App\\Agenda\\Disponibilidade", "Horários livres, conflitos, bloqueios e feriados (config/feriados.php).")
+    Component(models, "Models Eloquent", "Eloquent ORM", "Tenant, User, Profissional, Servico, Disponibilidade, Bloqueio, Paciente, Agendamento, Anexo, ListaEspera.")
+    Component(cripto, "Criptografia de campos", "Cast encrypted + HashCpf (HMAC-SHA256)", "cpf e notas_clinicas cifrados; cpf_hash para busca.")
+    Component(anexos, "ArmazenamentoAnexos", "Laravel Filesystem (disco s3)", "Upload e URL pré-assinada de 10 minutos.")
+    Component(eventos, "Eventos de status", "Evento AgendamentoStatusAlterado + listeners", "Registra a mudança no log; no cancelamento, marca a lista de espera como avisada.")
+    Component(enfileirar, "lembretes:enfileirar", "Artisan command (agendado no Console Kernel)", "Seleciona os lembretes das próximas 24h no fuso de cada clínica e despacha jobs com trava no cache.")
+    Component(job, "EnviarLembreteAgendamento", "Laravel queued job (fila notificacoes)", "Monta a mensagem, envia pelo canal e grava lembrete_enviado_em.")
+    Component(canais, "Canais de lembrete", "CanalLembrete: FabricaDeCanais, CanalComFallback, WhatsAppCloud, SmsTwilio, LogCanal", "WhatsApp para quem aceitou, senão SMS; driver log no dev.")
+    Component(comandos, "Comandos operacionais", "Artisan commands", "relatorios:faltas e pacientes:criptografar.")
+}
+
+Rel(equipe, painel, "Usa", "HTTPS/HTML")
+Rel(app_movel, api, "Chama", "HTTPS/JSON")
+Rel(painel, auth, "Autentica a equipe")
+Rel(api, auth, "Valida o token Sanctum")
+Rel(painel, tenancy, "Passa pelo middleware tenant")
+Rel(api, tenancy, "Passa pelo middleware tenant")
+Rel(painel, agenda, "Checa horário e conflito")
+Rel(api, agenda, "Busca horários livres e valida marcação")
+Rel(painel, anexos, "Envia e abre anexos")
+Rel(painel, models, "Lê e grava")
+Rel(api, models, "Lê e grava")
+Rel(painel, eventos, "Dispara ao mudar status")
+Rel(tenancy, models, "Aplica o escopo por tenant_id")
+Rel(models, cripto, "Cifra e decifra campos sensíveis")
+Rel(models, postgres, "Consulta", "SQL")
+Rel(auth, redis, "Guarda a sessão", "Redis")
+Rel(anexos, s3, "PUT/GET e URL assinada", "HTTPS S3 API")
+Rel(enfileirar, models, "Seleciona agendamentos")
+Rel(enfileirar, redis, "Trava e despacha jobs", "Redis")
+Rel(job, redis, "É consumido da fila", "Redis")
+Rel(job, models, "Carrega e atualiza o agendamento")
+Rel(job, canais, "Envia o lembrete")
+Rel(canais, whatsapp, "Envia template", "HTTPS")
+Rel(canais, twilio, "Envia SMS", "HTTPS")
+Rel(comandos, models, "Lê e converte dados")
+
+SHOW_LEGEND()
+@enduml
