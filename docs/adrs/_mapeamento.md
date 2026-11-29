@@ -44,9 +44,9 @@ Todas as datas seguem o formato AAAA-MM-DD.
 | Versões de Postgres e Redis no compose | `ea99585`, `3962b4f`, `c83bd4a` | Manutenção de versão, sem mudança de arquitetura |
 | Microsserviço de agenda e app consumindo GraphQL | `docs/ARQUITETURA.md` ("Próximos passos") | Não é **evidente**: era plano, nunca implementado. A API real é REST (ADR-009) |
 | Sentry para erros | `2bc64ae` | Implementação trivial: um pacote e 4 linhas no `Handler`, trocável sem cruzar módulos. Sem rastro de escolha. Aparece no HLD como componente atual |
-| Scheduler em contêiner próprio | `d93c79b` | Topologia de execução que decorre da migração para a AWS (ADR-011), sem decisão própria registrada |
+| Scheduler em contêiner próprio | `d93c79b` | Detalhe de topologia de execução (`d93c79b` só altera o `docker-compose.yml`), sem rastro de discussão nem de motivo |
 | Remoção do canal de e-mail dos lembretes | `5b4aca3` | Limpeza de código morto: desde a ADR-008, o canal era um só, configurado no `.env`, e o e-mail deixou de ser usado. Não há decisão nova |
 | Eventos e listeners de mudança de status | `8aad4ed`, `9c5c3ab` | Implementação localizada, em 2 classes e sem impacto entre módulos |
-| Padrão de nome de branch e congelamento de deploy | #arquitetura 2021-07-14; #geral 2022-12-15, 2024-12-13 | Processo de time, não arquitetura |
+| Padrão de nome de branch e congelamento de deploy | #arquitetura 2021-07-14 e 2022-12-15; #geral 2024-12-13 | Processo de time, não arquitetura |
 | Campos e status de domínio (convênio, faltou/realizado, lista de espera) | `bc6e413`, `fc66a73`, `7af58ab` | Modelagem de negócio, que o curso aponta como não sendo ADR |
 | Correção do fuso nos lembretes | `81c9949`; #geral 2022-11-08 | Correção de bug, não decisão |
