@@ -20,18 +20,18 @@ Em fevereiro de 2020, o `lembretes:enviar` síncrono (ADR-005) levou 14 minutos 
 
 ## Decisão
 
-Escolhida a opção 3, Redis com worker dedicado (Rafael, Slack #arquitetura, 2020-02-12):
+Escolhida a opção 3, Redis com worker dedicado (Slack #arquitetura, 2020-02-12):
 
 - **database:** descartada porque o worker faria polling e lock na tabela `jobs` o tempo todo, pesando no Postgres, "que já fica apertado na VPS de tarde". Havia ainda a dúvida de em qual schema a tabela ficaria.
-- **SQS:** descartada porque o time não estava na AWS: "não vou abrir conta na aws só pra ter fila. se um dia a gente for pra lá a gente revê".
-- **Redis:** escolhido por ser leve e rodar num container na própria VPS.
+- **SQS:** Juliana lembrou que "a gente nem tá na aws", e Rafael descartou: "não vou abrir conta na aws só pra ter fila. se um dia a gente for pra lá a gente revê".
+- **Redis:** Marcos propôs "sobe um container de redis na VPS e roda o worker num container separado", Juliana topou ("é leve") e Rafael fechou.
 
 Desenho combinado:
 
 - o comando vira `lembretes:enfileirar` e só seleciona o que precisa sair;
 - ele despacha um job `EnviarLembreteAgendamento` por lembrete, na fila `notificacoes`, separada da `default`;
 - um lock no cache por agendamento evita despacho duplicado;
-- o `withoutOverlapping` entra junto no agendamento.
+- o `withoutOverlapping`, combinado em 2020-02-11, entra junto no agendamento.
 
 No HEAD, o worker roda `queue:work redis --queue=notificacoes,default --tries=3 --timeout=60` (`docker-compose.yml`). O job tem `$timeout = 30`, `$tries = 3` e `$backoff = [30, 120, 300]`, ajustados em `83763e2` (Slack #arquitetura, 2024-03-12).
 

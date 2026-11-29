@@ -31,5 +31,5 @@ PostgreSQL como banco único da aplicação.
 
 ### Negativas
 
-- O `now()` do Postgres roda em UTC e os horários de agendamento são gravados no fuso da clínica. Isso causou o bug de lembretes adiantados em 3 horas (Slack #geral, 2022-11-08; correção em `81c9949`). É uma armadilha que o time precisa conhecer.
+- O Postgres roda em UTC, e os horários de agendamento são gravados no fuso da clínica. Na reescrita do `lembretes:enfileirar` durante a unificação de 2022, uma comparação com o `now()` do banco fez os lembretes saírem 3 horas adiantados (Slack #geral, 2022-11-08; correção em `81c9949`). Não é uma consequência registrada da escolha, mas é uma característica do ambiente que o time precisa conhecer.
 - **Needs Input:** as fontes não registram consequências negativas que tenham sido previstas na escolha.

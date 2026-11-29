@@ -25,7 +25,7 @@ No HEAD, `ArmazenamentoAnexos` grava no disco `s3` e gera URLs com validade de 1
 
 ## Divergência entre fontes
 
-O Slack de 2021-08-10 diz que o S3 local de desenvolvimento seria "minio no compose", e o `72295a3` de fato subiu minio/minio. No HEAD, o `docker-compose.yml` usa adobe/s3mock:4.7.0. As fontes não registram quando nem por que o MinIO foi trocado; o último commit que mexe no serviço é o `23ac85a` (2025-07-08). Isso não muda a decisão, que é o S3 em produção. O retrato atual segue o `docker-compose.yml` do HEAD.
+O Slack de 2021-08-10 diz que o S3 local de desenvolvimento seria "minio no compose", e o `72295a3` de fato subiu minio/minio. No HEAD, o `docker-compose.yml` usa adobe/s3mock:4.7.0. A troca aconteceu em `23ac85a` (2025-07-08, "bucket criado na subida do s3 local"), que remove as imagens minio/minio e minio/mc. **Needs Input:** as fontes não registram por que o MinIO foi trocado. Isso não muda a decisão, que é o S3 em produção. O retrato atual segue o `docker-compose.yml` do HEAD.
 
 ## Consequências
 
@@ -36,6 +36,6 @@ O Slack de 2021-08-10 diz que o S3 local de desenvolvimento seria "minio no comp
 
 ### Negativas
 
-- Mais uma dependência externa, o S3, e mais um serviço no ambiente de desenvolvimento.
+- Mais uma dependência externa, o S3, e mais um serviço no ambiente de desenvolvimento (`docker-compose.yml`). Esta consequência e a próxima vêm da leitura do código; as fontes não as discutem.
 - Uma URL pré-assinada vazada dá acesso ao arquivo enquanto não expira (10 minutos no HEAD).
 - Exigiu uma migração única de cerca de 41 mil arquivos, com conferência de contagem (Slack #arquitetura, 2021-08-18 e 2021-08-19).

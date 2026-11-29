@@ -32,5 +32,5 @@ No HEAD, a interface tem `nome()`, `aceita(Paciente)` e `enviar(Paciente, string
 
 ### Negativas
 
-- Um nível a mais de indireção entre o job e o provedor.
+- Um nível a mais de indireção entre o job e o provedor. Isso vem da leitura do código; as fontes não registram consequências negativas.
 - No desenho original, o canal era global (um para todo mundo, no `.env`), sem escolha por clínica (Slack #arquitetura, 2020-03-10).

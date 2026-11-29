@@ -40,4 +40,4 @@ O commit `92b00f0` remove do skeleton o `package.json`, o `webpack.mix.js` e os 
 ### Negativas
 
 - Qualquer interface mais dinâmica exige trabalho no servidor ou JavaScript avulso, sem estrutura de front-end. A própria ata deixa a revisão em aberto para quando houvesse front mais rico.
-- Painel e API compartilham o mesmo deploy e a mesma base de código. Não dá para escalar nem publicar um sem o outro.
+- Painel e API compartilham o mesmo deploy e a mesma base de código (`routes/web.php` e `routes/api.php` no mesmo projeto), então publicar um é publicar o outro. Isso vem da leitura do código; as fontes não discutem essa consequência.

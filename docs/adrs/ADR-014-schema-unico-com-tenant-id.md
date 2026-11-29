@@ -32,6 +32,8 @@ Escolhida a opção (d) (ata de 2022-05-20):
 - os jobs carregam o `tenant_id` no payload;
 - o `tenants:migrate` deixa de existir, e volta o `php artisan migrate` normal.
 
+Num ponto, o HEAD diverge da ata: o `EnviarLembreteAgendamento` carrega só o `agendamentoId`, sem `tenant_id` no payload (`app/Jobs/EnviarLembreteAgendamento.php`). O efeito disso está no risco 1 do [HLD](../HLD.md#10-riscos).
+
 Motivo: a migration roda uma vez só, qualquer que seja o número de clínicas, e o deploy deixa de ter estado misto.
 
 Descartes registrados na ata:
@@ -45,9 +47,9 @@ Condição: a unificação só começaria depois da criptografia de campos em pr
 ## Divergência entre fontes
 
 - **Ata de 2022-05-20:** o motivo é o deploy. A economia é citada como "efeito colateral bem-vindo" (menos conexões e metadados, provavelmente um RDS menor), e o texto diz explicitamente: "**Não foi motivo da escolha**; Rafael pediu para não vender a mudança internamente como economia, porque o motivo é o deploy".
-- **Slack #geral, 2023-10-17:** Helena, montando a apresentação para o conselho, escreve que "a unificação do banco foi pra economizar no RDS", e Thiago confirma só que "a conta caiu bastante depois disso".
+- **Slack #geral, 2023-10-17:** Helena, montando a apresentação para o conselho, escreve que "a unificação do banco foi pra economizar no RDS", e Thiago responde "sim, a conta caiu bastante depois disso".
 
-**Fonte adotada: a ata.** É o registro da própria reunião de decisão, escrito no dia por um participante (Marcos), e já antecipa e rejeita essa leitura. A mensagem de Helena foi escrita um ano e meio depois, por quem não estava na reunião, e o que Thiago confirma é o efeito (a conta caiu), não o motivo. O postmortem e o e-mail da DPO também tratam a mudança como resposta ao problema de deploy.
+**Fonte adotada: a ata.** É o registro da própria reunião de decisão, escrito no dia por um participante (Marcos), e já antecipa e rejeita essa leitura. A mensagem de Helena foi escrita um ano e meio depois, por quem não estava na reunião, e a resposta do Thiago fala do efeito (a conta caiu). Na própria ata, foi o Thiago quem levantou a economia como "efeito colateral bem-vindo". O postmortem também põe a avaliação do modelo como ação do incidente de deploy ("Avaliar o modelo de multi-tenancy").
 
 ## Consequências
 

@@ -40,7 +40,7 @@ O RDS tem criptografia de disco ativada (e-mail da DPO, 2022-05-03).
 
 ### Positivas
 
-- Banco e Redis gerenciados, com backup e criptografia de disco do RDS.
+- Banco e Redis passam a ser serviços gerenciados, e o RDS tem criptografia de disco ativada (e-mail da DPO, 2022-05-03).
 - Abriu espaço para escalar a aplicação horizontalmente: a segunda instância atrás do balanceador entrou em 2021-08-09 (Slack #arquitetura, 2021-08-10).
 
 ### Negativas
