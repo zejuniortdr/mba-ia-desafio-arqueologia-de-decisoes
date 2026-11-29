@@ -29,7 +29,7 @@ A /api/v1 entrou em produção em 2021-03-24.
 
 ## Divergência entre fontes
 
-O `docs/ARQUITETURA.md` (julho de 2019) prevê uma API GraphQL para o app. O Slack de 2021-02-17 registra a decisão por REST, e é REST que está implementado em `routes/api.php`. Adotei o Slack: é o registro da decisão efetivamente tomada, com os participantes, e o código confirma. O `ARQUITETURA.md` era um plano de próximos passos e nunca foi atualizado. **Needs Input:** as fontes não dizem se GraphQL chegou a ser discutido em 2021 nem por que foi abandonado.
+O `docs/ARQUITETURA.md` (julho de 2019) prevê uma API GraphQL para o app. O Slack de 2021-02-17 registra a decisão por REST, e é REST que está implementado em `routes/api.php`. Adotei o Slack: é o registro da decisão efetivamente tomada, com os participantes, e o código confirma. O `docs/ARQUITETURA.md` era um plano de próximos passos e nunca foi atualizado. **Needs Input:** as fontes não dizem se GraphQL chegou a ser discutido em 2021 nem por que foi abandonado.
 
 ## Consequências
 

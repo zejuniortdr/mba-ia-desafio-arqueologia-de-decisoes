@@ -36,6 +36,6 @@ No HEAD, o paciente faz login em POST /api/v1/auth/token, e o token é criado co
 
 ### Negativas
 
-- Cada requisição autenticada consulta o banco para validar o token.
+- Cada requisição autenticada consulta o banco para validar o token. Esse é o comportamento do Sanctum com token opaco; as fontes não discutem esse custo.
 - Em 2021, a tabela de tokens ficava no schema de cada clínica, e o app precisava mandar o slug da clínica no login e no header `X-Clinica` (Slack #arquitetura, 2021-02-18). Com a ADR-014, a tabela foi para o schema único e esse header deixou de existir (`9356b12`).
-- No HEAD, `config/sanctum.php` tem `'expiration' => null`, ou seja, tokens sem expiração por padrão. A coluna `expires_at` existe desde `2023_07_11_140500_add_expires_at_to_personal_access_tokens_table.php`, mas as fontes não dizem se foi decidido usá-la. O risco está no HLD.
+- No HEAD, `config/sanctum.php` tem `'expiration' => null`, ou seja, tokens sem expiração por padrão. A coluna `expires_at` existe desde `database/migrations/2023_07_11_140500_add_expires_at_to_personal_access_tokens_table.php`, mas as fontes não dizem se foi decidido usá-la. O risco está no HLD.
