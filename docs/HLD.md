@@ -32,6 +32,7 @@ flowchart LR
     app -->|SQL| pg[(PostgreSQL)]
     app -->|sessão, cache, fila| redis[(Redis)]
     app -->|PUT/GET, URL pré-assinada| s3[(S3)]
+    rec -->|GET pela URL pré-assinada| s3
     scheduler -->|SQL| pg
     worker[worker<br/>queue:work redis] -->|consome notificacoes| redis
     worker -->|SQL| pg
@@ -131,7 +132,7 @@ A fila, o cache e a sessão não usam tabelas: ficam no Redis.
 
 - **Web:** a aplicação não guarda estado em disco local, porque a sessão fica no Redis e os anexos no S3 ([ADR-012](adrs/ADR-012-anexos-no-s3-com-url-pre-assinada.md)). Por isso ela escala horizontalmente atrás do balanceador; os rastros registram duas instâncias em produção. `TrustProxies` está configurado para rodar atrás do load balancer (`69b2887`).
 - **Lembretes:** o comando só seleciona e enfileira, e o envio é assíncrono no worker ([ADR-006](adrs/ADR-006-fila-redis-com-worker-dedicado.md)). A capacidade de envio cresce com mais workers na fila `notificacoes`.
-- **Banco:** com o schema único, uma migration roda uma vez para todas as clínicas, qualquer que seja o número delas, sem o estado misto do modelo antigo. O número de conexões também caiu ([ADR-014](adrs/ADR-014-schema-unico-com-tenant-id.md)). O banco é uma instância única (RDS) e continua sendo o ponto central de carga.
+- **Banco:** com o schema único, uma migration roda uma vez para todas as clínicas, qualquer que seja o número delas, sem o estado misto do modelo antigo. A ata previa menos conexões, e o Slack de 2023-10-17 registra queda de custo depois da mudança ([ADR-014](adrs/ADR-014-schema-unico-com-tenant-id.md)). O banco é uma instância única (RDS) e continua sendo o ponto central de carga.
 - **Volume citado nos rastros:** 900 clínicas ativas em 2025-02 (`contexto/slack/geral.md`). A maior clínica tinha cerca de 30 mil pacientes em 2023, e a busca por nome direto no banco foi considerada suficiente (Slack #geral, 2023-06-06).
 
 ## 8. Segurança
