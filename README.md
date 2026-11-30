@@ -127,4 +127,4 @@ Os comandos do fluxo do avaliador foram rodados na branch final:
 - `git log main --oneline -- <caminho>` em cada caminho citado;
 - o `plantuml -checkonly`.
 
-Os resultados estão nos PRs da pilha.
+Resultado na `main` (`8b3d12a`): `merge-base` com código 0, `git diff --stat` vazio, nenhum hash ou caminho citado ausente e `-checkonly` com código 0 nos três diagramas. O grafo Mermaid do índice foi conferido renderizado no GitHub.
